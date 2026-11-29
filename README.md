@@ -9,6 +9,7 @@ A Pomodoro timer for [Herdr](https://herdr.dev) that opens from the tab bar as a
 - Start, pause, resume, reset and skip.
 - Completed-lap history with times and session lengths.
 - An accent dot in the tab bar and panel header while the timer is running.
+- A bundled bell chime when a focus or break session ends.
 - Theme-aware styling that matches the shipped Files and Changes panels.
 
 ## Install
@@ -20,6 +21,8 @@ git clone https://github.com/<your-user>/herdr-pomodoro.git
 
 cp -r herdr-pomodoro/layouts/* ~/.config/herdr-app/layouts/
 cp -r herdr-pomodoro/mods/* ~/.config/herdr-app/mods/
+mkdir -p ~/.config/herdr-app/assets
+cp -r herdr-pomodoro/assets/* ~/.config/herdr-app/assets/
 
 herdr-app check ~/.config/herdr-app/mods/pomodoro
 herdr-app check ~/.config/herdr-app/mods/tabs-pomodoro
@@ -44,6 +47,7 @@ Click **Pomodoro** in the tab bar to show or hide the panel. The panel is rememb
 ## What is in this repo
 
 ```text
+assets/bell-chime.mp3        chime played when a focus or break ends
 layouts/main-pomodoro.json   clone of Herdr's main layout with the Pomodoro panel added
 mods/pomodoro/               the timer view and its SVG icons
 mods/tabs-pomodoro/          clone of Herdr's tabs mod with the Pomodoro button and running dot
@@ -57,5 +61,6 @@ preview.png                  screenshot of the panel
 
 - Built against **Herdr 0.1.17**. `tabs-pomodoro` and `main-pomodoro` are snapshots of the shipped `tabs` mod and `main` layout; later Herdr updates to those files will not flow into the clones automatically.
 - `mods/tabs-pomodoro/` is a modified copy of Herdr's shipped tabs mod. Check Herdr's license and attribution terms before redistributing this package publicly.
-- The timer is self-contained: it runs no programs and makes no network requests. Its state lives in the mod's `localStorage`.
+- The timer is self-contained: it runs no programs and makes no network requests. Its state lives in the mod's `localStorage`. The end-of-session chime is the package's `assets/bell-chime.mp3`, resolved relative to `~/.config/herdr-app`; copy `assets/` during install or ending a session will be silent.
+- The chime replaces the default `done` agent sound for the Pomodoro only. Other agent notifications still use your `settings.json` sounds.
 - `preview.png` is cropped to the tab bar and panel so it contains no terminal content.

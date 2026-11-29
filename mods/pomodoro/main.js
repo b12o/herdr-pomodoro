@@ -6,6 +6,8 @@ import { v_flex, h_flex } from "gpui-base";
 import { theme, settings, playSound, notify, checking, shared, setShared } from "herdr";
 
 const KEY = "pomodoro.state";
+// The package's assets/ folder is copied to ~/.config/herdr-app/assets/ on install.
+const CHIME = "assets/bell-chime.mp3";
 const MODES = ["focus", "short", "long"];
 const LABELS = { focus: "Focus", short: "Short break", long: "Long break" };
 const LIMITS = { focus: [5, 180], short: [1, 60], long: [1, 120] };
@@ -124,7 +126,7 @@ export default class Pomodoro extends View {
 
   complete(cx) {
     const finished = this.mode;
-    playSound("done");
+    playSound(CHIME);
     if (finished === "focus") {
       this.laps.unshift({ at: Date.now(), minutes: Math.round(this.span / 60000) });
       if (this.laps.length > MAX_LAPS) this.laps.length = MAX_LAPS;
